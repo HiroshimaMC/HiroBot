@@ -4,6 +4,7 @@ import Logger, { logHiroshima } from "@core/utils/logger";
 import { getStringEnv } from "@core/utils/env-variables";
 import { CommandManager } from "@core/commands/command.manager";
 import { EventManager } from "@core/events/event.manager";
+import { TaskManager } from "./tasks/task.manager";
 
 export default class Client extends DiscordClient {
 
@@ -11,6 +12,7 @@ export default class Client extends DiscordClient {
 
     commandManager: CommandManager;
     eventManager: EventManager;
+    taskManager: TaskManager;
 
     constructor() {
         super({
@@ -26,5 +28,6 @@ export default class Client extends DiscordClient {
 
         this.commandManager = new CommandManager();
         this.eventManager = new EventManager();
+        this.taskManager = new TaskManager();
     }
 }
