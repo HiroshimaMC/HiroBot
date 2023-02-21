@@ -8,9 +8,6 @@ export const msg = (key: keyof typeof messages, params: Record<string, string | 
 
     if (Array.isArray(message)) message = message.join("\n");
 
-    const words = message.match(/\{[^}]+\}/g);
-
-    // if (words) for (let i = 0; i < words.length; i++) message = message.replace(words[i], String(params[i]));
     for (const [key, value] of Object.entries(params)) {
         message = message.replace(`{${key}}`, String(value));
     }
