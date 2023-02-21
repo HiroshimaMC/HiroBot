@@ -11,7 +11,7 @@ export class EventManager {
         this.load();
     }
 
-    async load(): Promise<void> {
+    private async load(): Promise<void> {
         const directories = readdirSync(__dirname);
 
         for (const dir of directories) {
