@@ -1,3 +1,5 @@
+import { readFileSync } from "fs";
+
 const colors = {
     reset: "\x1b[0m",
     bold: "\x1b[1m",
@@ -43,3 +45,7 @@ export default {
         console.log(`${colors.fg.red}x ${colors.bold}${colors.fg.white}Error  ${colors.reset} ${colors.fg.gray}» ${colors.reset}${message}`);
     }
 };
+
+export const logHiroshima = () => {
+    console.log(colors.fg.red + readFileSync(`${__dirname}/../../resources/prompt.txt`, { encoding: "utf-8" }) + "\n");
+}
