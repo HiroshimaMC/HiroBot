@@ -5,3 +5,6 @@
 # Node
 node_modules
 pnpm-lock.yaml
+
+# Secret files
+.env
