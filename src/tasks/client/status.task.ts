@@ -13,7 +13,7 @@ export default class StatusTask extends Task {
     ];
 
     constructor() {
-        super(100);
+        super(60_000);
     }
 
     async run(): Promise<void> {
