@@ -1,4 +1,4 @@
-import { Client as DiscordClient, Collection, Guild, GuildMember } from "discord.js";
+import { Client as DiscordClient, Collection, GatewayIntentBits, Guild, GuildMember } from "discord.js";
 import { version } from "../package.json"
 import Logger, { logHiroshima } from "@core/utils/logger";
 import { getStringEnv } from "@core/utils/env-variables";
@@ -16,7 +16,9 @@ export default class Client extends DiscordClient {
 
     constructor() {
         super({
-            intents: [],
+            intents: [
+                GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers
+            ],
             partials: []
         });
 
@@ -54,6 +56,7 @@ export default class Client extends DiscordClient {
         let members: Collection<string, GuildMember> = new Collection();
         for (const guild of this.getGuilds().values()) {
             const guildMembers = await guild.members.fetch();
+
             members.concat(guildMembers);
         }
 

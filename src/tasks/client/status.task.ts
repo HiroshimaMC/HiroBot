@@ -18,9 +18,9 @@ export default class StatusTask extends Task {
 
     async run(): Promise<void> {
         const message = msg(this.status[this.i++ % this.status.length], {
-            membersCount: await (await Client.instance.getMembers()).size
+            membersCount: (await Client.instance.getMembers()).size
         });
 
-        Client.instance.user?.setActivity({ name: message, type: ActivityType.Playing })
+        Client.instance.user?.setActivity({ name: message, type: ActivityType.Watching })
     }
 }
