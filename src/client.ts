@@ -56,8 +56,7 @@ export default class Client extends DiscordClient {
         let members: Collection<string, GuildMember> = new Collection();
         for (const guild of this.getGuilds().values()) {
             const guildMembers = await guild.members.fetch();
-
-            members.concat(guildMembers);
+            members = members.concat(guildMembers)
         }
 
         return members;
