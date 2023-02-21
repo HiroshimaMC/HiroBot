@@ -6,7 +6,7 @@ import Client from "@core/client";
 
 export class CommandManager {
 
-    readonly commands: Collection<string, Command> = new Collection();
+    commands: Collection<string, Command> = new Collection();
 
     constructor() {
         this.load().then(() => this.listener());

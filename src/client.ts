@@ -2,13 +2,15 @@ import { Client as DiscordClient } from "discord.js";
 import { version } from "../package.json"
 import Logger, { logHiroshima } from "@core/utils/logger";
 import { getStringEnv } from "@core/utils/env-variables";
-import { CommandManager } from "./commands/command.manager";
+import { CommandManager } from "@core/commands/command.manager";
+import { EventManager } from "@core/events/event.manager";
 
 export default class Client extends DiscordClient {
 
     static instance: Client;
 
     commandManager: CommandManager;
+    eventManager: EventManager;
 
     constructor() {
         super({
@@ -23,5 +25,6 @@ export default class Client extends DiscordClient {
         this.login(getStringEnv("TOKEN"));
 
         this.commandManager = new CommandManager();
+        this.eventManager = new EventManager();
     }
 }
