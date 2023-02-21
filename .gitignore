@@ -1,0 +1,7 @@
+# IDE files
+.idea
+.code
+
+# Node
+node_modules
+pnpm-lock.yaml
