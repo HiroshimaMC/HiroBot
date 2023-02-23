@@ -9,11 +9,12 @@ interface RequestParams extends Omit<RequestInit, "method"> {
     query?: Record<string, string | string[]>
 }
 
-export const request = async <T>(method: Method, config: RequestParams = {}): Promise<Response<T>> => {
-    let url = getStringEnv("API_URL");
+export const request = async <T>(method: Method, endpoint: string, config: RequestParams = {}): Promise<Response<T>> => {
+    let url = getStringEnv("API_URL") + endpoint;
 
     config.headers = {
         "authorization": getStringEnv("API_TOKEN"),
+        "content-type": "application/json",
         ...config.headers
     };
 
@@ -27,12 +28,7 @@ export const request = async <T>(method: Method, config: RequestParams = {}): Pr
         ...config
     });
 
-    if (!res.ok) {
-        Logger.error("Fetch request failed :");
-        console.log(method, url, config);
-
-        return { success: false };
-    }
+    if (!res.ok) return { success: false };
 
     return {
         success: true,

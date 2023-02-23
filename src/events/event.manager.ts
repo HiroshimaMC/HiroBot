@@ -23,7 +23,7 @@ export class EventManager {
                 const dynamicImport = await import(`${__dirname}/${dir}/${file}`);
                 const event: Event = new dynamicImport.default();
 
-                Client.instance[event.once ? "once" : "on"](event.name, (...args) => event.execute(...args));
+                Client.instance[event.once ? "once" : "on"](String(event.name), (...args) => event.execute(...args));
                 this.listeners++;
             }
         }

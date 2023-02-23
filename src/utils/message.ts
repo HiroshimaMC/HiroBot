@@ -1,6 +1,6 @@
 import messages from "@resources/config/messages.json";
 
-export const msg = (key: keyof typeof messages, params: Record<string, string | number>): string => {
+export const msg = (key: keyof typeof messages, params: Record<string, string | number> = {}): string => {
     const list: Record<string, string | string[]> = messages;
     let message = list[key];
 

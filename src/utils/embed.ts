@@ -4,7 +4,7 @@ import { isHexColor } from "./validators";
 type EmbedType = "normal" | "error";
 
 export const simpleEmbed = (message: string, type: EmbedType = "normal", title?: string): EmbedBuilder => {
-    const color = type === "normal" ? "#DCE81B" : "#D82D08";
+    const color = type === "normal" ? "#D82D08" : "#D82D08";
 
     if (!isHexColor(color)) throw new Error("Invalid config: \"colors\" field in information.json need to be a valid hex color code");
 

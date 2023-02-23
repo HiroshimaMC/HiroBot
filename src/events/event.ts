@@ -1,8 +1,8 @@
-import { ClientEvents } from "discord.js";
+import { Events } from "discord.js";
 
 export abstract class Event {
 
-    abstract name: keyof ClientEvents;
+    abstract name: Events;
 
     once: boolean = false;
 

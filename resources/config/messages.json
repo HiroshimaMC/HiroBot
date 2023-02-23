@@ -1,3 +1,5 @@
 {
-    "presence-count-members": "{membersCount} membres"
+    "presence-count-members": "{membersCount} membres",
+
+    "welcome-message": "Bienvenue à {username} qui rejoint le serveur 👋"
 }

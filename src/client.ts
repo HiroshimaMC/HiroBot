@@ -1,10 +1,11 @@
 import { Client as DiscordClient, Collection, GatewayIntentBits, Guild, GuildMember } from "discord.js";
 import { version } from "../package.json"
+import config from "@resources/config/config.json";
 import Logger, { logHiroshima } from "@core/utils/logger";
 import { getStringEnv } from "@core/utils/env-variables";
 import { CommandManager } from "@core/commands/command.manager";
 import { EventManager } from "@core/events/event.manager";
-import { TaskManager } from "./tasks/task.manager";
+import { TaskManager } from "@core/tasks/task.manager";
 
 export default class Client extends DiscordClient {
 
@@ -37,28 +38,16 @@ export default class Client extends DiscordClient {
         return this.guilds.cache;
     }
 
-    async getGuild(guildId: string): Promise<Guild> {
-        let guild = this.getGuilds().get(guildId);
+    async getGuild(): Promise<Guild> {
+        let guild = this.guilds.cache.get(config.guildId);
         if (!guild) {
-            try {
-                guild = await this.guilds.fetch(guildId);
-            } catch {
-                throw new Error(`Unable to fetch guild with id "${guildId}"`);
-            }
+            throw new Error(`Unable to fetch guild with id "${config.guildId}"`);
         }
 
         return guild;
     }
 
-    async getMembers(guild?: Guild): Promise<Collection<string, GuildMember>> {
-        if (guild) return await guild.members.fetch();
-
-        let members: Collection<string, GuildMember> = new Collection();
-        for (const guild of this.getGuilds().values()) {
-            const guildMembers = await guild.members.fetch();
-            members = members.concat(guildMembers)
-        }
-
-        return members;
+    async getMembers(): Promise<Collection<string, GuildMember>> {
+        return (await this.getGuild()).members.fetch();
     }
 }
