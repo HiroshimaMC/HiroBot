@@ -1,6 +1,6 @@
 import { URLSearchParams } from "url";
+import fetch, { RequestInit } from "node-fetch";
 import { Response } from "@core/utils/request/request.type";
-import Logger from "@core/utils/logger";
 import { getStringEnv } from "../env-variables";
 
 type Method = "get" | "delete" | "post" | "put" | "patch";
@@ -32,6 +32,6 @@ export const request = async <T>(method: Method, endpoint: string, config: Reque
 
     return {
         success: true,
-        data: await res.json()
+        data: await res.json() as any
     }
 }
