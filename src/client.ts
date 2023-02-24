@@ -1,4 +1,4 @@
-import { Client as DiscordClient, Collection, GatewayIntentBits, Guild, GuildMember } from "discord.js";
+import { Client as DiscordClient, Collection, GatewayIntentBits, Guild, GuildMember, Partials } from "discord.js";
 import { version } from "../package.json"
 import config from "@resources/config/config.json";
 import Logger, { logHiroshima } from "@core/utils/logger";
@@ -18,9 +18,9 @@ export default class Client extends DiscordClient {
     constructor() {
         super({
             intents: [
-                GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers
+                GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent
             ],
-            partials: []
+            partials: [Partials.Message]
         });
 
         logHiroshima();

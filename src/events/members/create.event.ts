@@ -1,10 +1,9 @@
+import { Events, GuildMember, TextChannel } from "discord.js";
 import config from "@resources/config/config.json";
 import Client from "@core/client";
 import { request } from "@core/utils/request";
-import { Events, GuildMember, TextChannel } from "discord.js";
-import { Event } from "../event";
-import { simpleEmbed } from "@core/utils/embed";
 import { msg } from "@core/utils/message";
+import { Event } from "../event";
 
 export default class CreateMemberEvent extends Event {
 
