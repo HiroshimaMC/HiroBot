@@ -1,3 +1,4 @@
 export type IncreaseMessagesResponse = {
-    messagesCount: number;
+    level: number;
+    upLevel: boolean;
 };

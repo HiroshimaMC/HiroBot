@@ -1,5 +1,9 @@
 {
     "presence-count-members": "{membersCount} membres",
 
-    "welcome-message": "Bienvenue à {username} qui rejoint le serveur 👋"
+    "welcome-message": "Bienvenue à {username} qui rejoint le serveur 👋",
+
+    "rank-congraculate-1": "Bravo {username}, tu es passé niveau {level} !",
+    "rank-congraculate-2": "Je n'y croit pas {username}, tu es passé niveau {level} tel une fusée !",
+    "rank-congraculate-3": "Tu triches {username}, tu es déjà au niveau {level} !"
 }

@@ -1,7 +1,9 @@
-import { Events, Message } from "discord.js";
+import { Events, Message, TextChannel } from "discord.js";
+import messages from "@resources/config/messages.json";
 import { request } from "@core/utils/request";
 import { IncreaseMessagesResponse } from "@core/utils/types";
 import { Event } from "../event";
+import { msg } from "@core/utils/message";
 
 export default class CreateMemberEvent extends Event {
 
@@ -19,6 +21,22 @@ export default class CreateMemberEvent extends Event {
 
         if (!response.success) return;
 
-        const messagesCount = response.data.messagesCount;
+        const level = response.data.level;
+        const upLevel = response.data.upLevel;
+
+        if (upLevel) {
+            const congratulateMessages: (keyof typeof messages)[] = [
+                "rank-congraculate-1",
+                "rank-congraculate-2",
+                "rank-congraculate-3"
+            ];
+
+            if (!(message.channel instanceof TextChannel)) return;
+
+            message.channel.send(msg(congratulateMessages[Math.floor(Math.random() * congratulateMessages.length)], {
+                username: `<@${message.author.id}>`,
+                level
+            }));
+        }
     }
 }
