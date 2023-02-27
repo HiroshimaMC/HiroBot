@@ -19,12 +19,15 @@ export default class ExchangeTask extends Task {
         const channel = await Client.instance.channels.fetch(config.channels.exchange);
         if (!channel || !(channel instanceof TextChannel)) return;
 
-        channel.send({
-            files: [await this.generateExchange()]
-        })
+        // channel.send({
+        //     files: [await this.generateExchange()]
+        // })
     }
 
     private async generateExchange() {
+        const currentDate = DayJS().tz();
+        const months = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+
         const canvas = createCanvas(1920, 1080);
         const ctx = canvas.getContext("2d");
 
@@ -39,7 +42,7 @@ export default class ExchangeTask extends Task {
         ctx.font = "48px Arial";
         ctx.textAlign = "center";
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillText("27 février 2023", canvas.width / 2, 200);
+        ctx.fillText(`${currentDate.day()} ${months[currentDate.month() - 1].toLowerCase()} ${currentDate.year()}`, canvas.width / 2, 200);
 
         ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 5;
@@ -60,7 +63,7 @@ export default class ExchangeTask extends Task {
         )));
 
         return new AttachmentBuilder(canvas.toBuffer(), {
-            name: `exchange_2023-02-27.png`
+            name: `${currentDate.year()}-${currentDate.month()}-${currentDate.day()}_exchange.png`
         });
     }
 
