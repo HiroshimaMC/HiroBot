@@ -6,5 +6,7 @@ export abstract class Event {
 
     once: boolean = false;
 
+    enabledInDev: boolean = true;
+
     abstract execute(...args: unknown[]): void;
 }

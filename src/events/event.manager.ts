@@ -2,6 +2,7 @@ import { lstatSync, readdirSync } from "fs";
 import Client from "@core/client";
 import Logger from "@core/utils/logger";
 import { Event } from "@core/events/event";
+import { isDev } from "@core/utils/environment";
 
 export class EventManager {
 
@@ -23,6 +24,7 @@ export class EventManager {
                 const dynamicImport = await import(`${__dirname}/${dir}/${file}`);
                 const event: Event = new dynamicImport.default();
 
+                if (!event.enabledInDev && isDev) continue;
                 Client.instance[event.once ? "once" : "on"](String(event.name), (...args) => event.execute(...args));
                 this.listeners++;
             }
