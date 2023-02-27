@@ -15,7 +15,8 @@ export default class RankCommand extends Command {
         .addUserOption((option) => option
             .setName(msg("cmd-rank-builder-params-member-name"))
             .setDescription(msg("cmd-rank-builder-params-member-description"))
-        );
+        )
+        .setDMPermission(false);
 
     async execute(command: ChatInputCommandInteraction): Promise<void> {
         const member = command.options.getMember(msg("cmd-rank-builder-params-member-name")) ?? command.member;
