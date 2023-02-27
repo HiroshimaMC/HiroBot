@@ -54,7 +54,6 @@ export default class ExchangeTask extends Task {
         const items = ["wheat", "melon", "beet", "bonemeal", "wood", "diamond", "uranium", "radium"];
         await Promise.all(items.map(async (item, i) => (
             this.generateItemSection(
-                canvas,
                 ctx,
                 120 + (650 * (i % 3)),
                 350 + (220 * Math.floor(i % items.length / 3)),
@@ -67,7 +66,7 @@ export default class ExchangeTask extends Task {
         });
     }
 
-    private async generateItemSection(canvas: Canvas, ctx: CanvasRenderingContext2D, x: number, y: number, item: string) {
+    private async generateItemSection(ctx: CanvasRenderingContext2D, x: number, y: number, item: string) {
         const itemSize = 90;
         const diff = 40;
         const slotSize = itemSize + diff;
