@@ -42,10 +42,6 @@ export class CommandManager {
     }
 
     async register(): Promise<void> {
-        // await (await Client.instance.application?.commands.set(
-        //     this.commands.map((command) => command.slashCommand.toJSON())
-        // ));
-
         await (await Client.instance.getGuild()).commands.set(
             this.commands.map((command) => command.slashCommand.toJSON())
         );
