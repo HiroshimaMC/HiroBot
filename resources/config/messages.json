@@ -19,6 +19,21 @@
     "cmd-clear-builder-params-amount-description": "Nombre de messages à supprimer",
     "cmd-clear-success": "Tu as supprimé {amount} message(s).",
 
+    "cmd-kick-builder-name": "kick",
+    "cmd-kick-builder-description": "Expulser un membre",
+    "cmd-kick-builder-params-user-name": "membre",
+    "cmd-kick-builder-params-user-description": "Un membre",
+    "cmd-kick-builder-params-reason-name": "raison",
+    "cmd-kick-builder-params-reason-description": "Raison de l'expulsion",
+    "cmd-kick-error-user-no-permission": "Tu n'as pas la permission d'expulser ce membre.",
+    "cmd-kick-error-user-bot-no-permission": "Je n'ai pas la permission d'expulser ce membre.",
+    "cmd-kick-success-reason": "**Raison :** {reason}",
+    "cmd-kick-success-title": "{username} a été expulsé",
+
+    "cmd-ticketpanel-builder-name": "ticketpanel",
+    "cmd-ticketpanel-builder-description": "Envoyer le panneau des tickets",
+    "cmd-ticketpanel-success-send": "Le panneau des tickets a bien été envoyé.",
+
     "cmd-error": "Une erreur c'est produite sur le serveur.",
     "cmd-error-server": "Une erreur c'est produite sur le serveur.",
     "cmd-error-use-in-text-channel": "Tu dois executer cette commande dans un salon."
