@@ -13,6 +13,13 @@
     "cmd-rank-builder-params-member-description": "Un membre",
     "cmd-rank-no-bot": "Les bots ne sont pas invités au concours !",
 
+    "cmd-clear-builder-name": "clear",
+    "cmd-clear-builder-description": "Supprimer des messages",
+    "cmd-clear-builder-params-amount-name": "montant",
+    "cmd-clear-builder-params-amount-description": "Nombre de messages à supprimer",
+    "cmd-clear-success": "Tu as supprimé {amount} message(s).",
+
     "cmd-error": "Une erreur c'est produite sur le serveur.",
-    "cmd-error-server": "Une erreur c'est produite sur le serveur."
+    "cmd-error-server": "Une erreur c'est produite sur le serveur.",
+    "cmd-error-use-in-text-channel": "Tu dois executer cette commande dans un salon."
 }
