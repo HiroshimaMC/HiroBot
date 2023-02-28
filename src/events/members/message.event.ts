@@ -9,6 +9,8 @@ export default class CreateMemberEvent extends Event {
 
     name = Events.MessageCreate;
 
+    enabledInDev = false;
+
     async execute(message: Message) {
         if (message.author.bot || message.system) return;
 
@@ -30,6 +32,7 @@ export default class CreateMemberEvent extends Event {
                 "rank-congraculate-2",
                 "rank-congraculate-3"
             ];
+
 
             if (!(message.channel instanceof TextChannel)) return;
 

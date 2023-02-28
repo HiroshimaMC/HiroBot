@@ -18,9 +18,10 @@ export default class Client extends DiscordClient {
     constructor() {
         super({
             intents: [
-                GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent
+                GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
+                GatewayIntentBits.GuildMessageReactions
             ],
-            partials: [Partials.Message]
+            partials: [Partials.Message, Partials.Reaction]
         });
 
         logHiroshima();
