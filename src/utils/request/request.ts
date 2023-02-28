@@ -28,6 +28,7 @@ export const request = async <T>(method: Method, endpoint: string, config: Reque
         ...config
     });
 
+
     if (!res.ok) return { success: false };
 
     return {

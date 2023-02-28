@@ -36,5 +36,9 @@
 
     "cmd-error": "Une erreur c'est produite sur le serveur.",
     "cmd-error-server": "Une erreur c'est produite sur le serveur.",
-    "cmd-error-use-in-text-channel": "Tu dois executer cette commande dans un salon."
+    "cmd-error-use-in-text-channel": "Tu dois executer cette commande dans un salon.",
+
+    "ticket-messages-close-error": "Ce ticket est déjà fermé ou inexistant.",
+    "ticket-messages-delete-error": "Ce ticket est déjà supprimé ou inexistant.",
+    "ticket-messages-reopen-error": "Ce ticket est déjà réouvert, supprimé ou inexistant."
 }
