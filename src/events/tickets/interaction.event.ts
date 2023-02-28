@@ -52,6 +52,13 @@ export default class InteractionCreateEvent extends Event {
             ]
         });
 
+        request("patch", "/v1/discord/tickets/channel-id", {
+            body: JSON.stringify({
+                ticketId: response.data.id,
+                channelId: channel.id
+            })
+        });
+
         interaction.reply({
             content: `Tu as ouvert le ticket <#${channel.id}>`,
             ephemeral: true
