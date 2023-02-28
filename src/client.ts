@@ -19,7 +19,7 @@ export default class Client extends DiscordClient {
         super({
             intents: [
                 GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
-                GatewayIntentBits.GuildMessageReactions
+                GatewayIntentBits.GuildMessageReactions, GatewayIntentBits.GuildModeration
             ],
             partials: [Partials.Message, Partials.Reaction]
         });
