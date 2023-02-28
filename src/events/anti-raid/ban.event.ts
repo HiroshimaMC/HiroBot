@@ -38,7 +38,7 @@ export default class BanEvent extends Event {
                         };
                     } else {
                         try {
-                            await ban.guild.members.cache.get(executorId)?.kick(`[RAID] Execute more than ${this.maxBanPerHour} in one hour.`);
+                            await ban.guild.members.cache.get(executorId)?.kick(`[RAID] Execute more than ${this.maxBanPerHour} bans in one hour.`);
                         } catch { }
                     }
                 }
@@ -47,7 +47,7 @@ export default class BanEvent extends Event {
                     id: executorId,
                     amount: 1,
                     date: Date.now()
-                })
+                });
             }
         }
     }
