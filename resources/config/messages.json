@@ -1,7 +1,11 @@
 {
     "presence-count-members": "{membersCount} membres",
 
-    "welcome-message": "Bienvenue à {username} qui rejoint le serveur 👋",
+    "welcome-message-1": "👋 Bienvenue à {username} qui rejoint le serveur !",
+    "welcome-message-2": "👋 Salut {username}, content de te voir sur notre serveur Discord. N'hésite pas à explorer les différents canaux !",
+    "welcome-message-3": "👋 Hey {username}, bienvenue sur notre serveur Discord. On espère que tu te plairas parmi nous !",
+    "welcome-message-4": "👋 Bienvenue {username} ! Nous avons hâte de découvrir tes centres d'intérêt et de discuter avec toi !",
+    "welcome-message-5": "👋 Salut {username}, nous sommes ravis que tu te sois joint à nous. N'hésite pas à participer aux conversations et à partager tes idées !",
 
     "rank-congraculate-1": "Bravo {username}, tu es passé niveau {level} !",
     "rank-congraculate-2": "Je n'y croit pas {username}, tu es passé niveau {level} tel une fusée !",

@@ -4,6 +4,7 @@ import Client from "@core/client";
 import { request } from "@core/utils/request";
 import { msg } from "@core/utils/message";
 import { Event } from "../event";
+import messages from "@resources/config/messages.json";
 
 export default class CreateMemberEvent extends Event {
 
@@ -27,7 +28,15 @@ export default class CreateMemberEvent extends Event {
         const channel = await Client.instance.channels.fetch(config.channels.welcome);
         if (!channel || !(channel instanceof TextChannel)) return;
 
-        channel.send(msg("welcome-message", {
+        const messagesList: (keyof typeof messages)[] = [
+            "welcome-message-1",
+            "welcome-message-2",
+            "welcome-message-3",
+            "welcome-message-4",
+            "welcome-message-5"
+        ];
+
+        channel.send(msg(messagesList[Math.floor(Math.random() * messagesList.length)], {
             username: `<@${member.id}>`
         }));
     }
