@@ -15,6 +15,8 @@ export default class Client extends DiscordClient {
     eventManager: EventManager;
     taskManager: TaskManager;
 
+    invites: Collection<string, number> = new Collection();
+
     constructor() {
         super({
             intents: [
@@ -33,6 +35,15 @@ export default class Client extends DiscordClient {
         this.commandManager = new CommandManager();
         this.eventManager = new EventManager();
         this.taskManager = new TaskManager();
+
+        this.once("ready", () => this.initInvites());
+    }
+
+    async initInvites() {
+        const invitesList = await (await this.getGuild()).invites.fetch();
+        for (const invite of invitesList.values()) {
+            this.invites.set(invite.code, invite.uses ?? 0);
+        }
     }
 
     getGuilds(): Collection<string, Guild> {
@@ -40,7 +51,7 @@ export default class Client extends DiscordClient {
     }
 
     async getGuild(): Promise<Guild> {
-        let guild = this.guilds.cache.get(config.guildId);
+        const guild = this.guilds.cache.get(config.guildId);
         if (!guild) {
             throw new Error(`Unable to fetch guild with id "${config.guildId}"`);
         }
