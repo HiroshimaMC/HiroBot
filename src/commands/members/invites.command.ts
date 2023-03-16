@@ -12,8 +12,8 @@ import DayJS from "@core/utils/day-js";
 export default class InviteCommand extends Command {
 
     slashCommand = new SlashCommandBuilder()
-        .setName("stats")
-        .setDescription("Obtenir les statistiques.")
+        .setName("invites")
+        .setDescription("Obtenir les invitations d'un membre.")
         .addUserOption((option) => option
             .setName("membre")
             .setDescription("Membre")
@@ -97,7 +97,7 @@ export default class InviteCommand extends Command {
                     },
                     y: {
                         ticks: {
-                            font: { family: "Arial", },
+                            font: { family: "Arial" },
                             stepSize: 1
                         }
                     }
