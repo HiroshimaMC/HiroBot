@@ -16,7 +16,7 @@ export default class GuildMemberAdd extends Event {
 
         const oldInvites = Client.instance.invites;
 
-        const invite = newInvites.find((i) => (i.uses ?? 0) > (oldInvites.get(i.code) ?? 0));
+        const invite = newInvites.find((i) => (i.uses!) > (oldInvites.get(i.code)!));
         if (!invite) return;
         if (!invite.inviter?.id) return;
 
@@ -26,6 +26,8 @@ export default class GuildMemberAdd extends Event {
                 joinerId: member.id
             })
         });
+
+        await Client.instance.initInvites();
     }
 
 }

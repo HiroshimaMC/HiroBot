@@ -23,7 +23,6 @@ export default class TopInvitesCommand extends Command {
 
         const ranking: string[] = [];
         await Promise.all(response.data.map(async (invite, i) => {
-            console.log(invite);
             const member = await command.guild?.members.fetch(invite.inviterId);
             ranking.push(`**${i + 1}#** ${member?.user.username ?? "-"} : ${invite.uses} invitation(s)`);
         }));

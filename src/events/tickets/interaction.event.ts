@@ -14,7 +14,6 @@ export default class InteractionCreateEvent extends Event {
     enabledInDev = false;
 
     async execute(interaction: Interaction): Promise<void> {
-        console.log(interaction);
         if (!interaction.isButton()) return;
         if (interaction.customId === "ticket_panel") this.handleTicketCreation(interaction);
         if (interaction.customId.startsWith("ticket_close ")) this.handleTicketClose(interaction);

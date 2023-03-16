@@ -40,6 +40,7 @@ export default class Client extends DiscordClient {
     }
 
     async initInvites() {
+        this.invites = new Collection();
         const invitesList = await (await this.getGuild()).invites.fetch();
         for (const invite of invitesList.values()) {
             this.invites.set(invite.code, invite.uses ?? 0);

@@ -58,7 +58,6 @@ export default class InviteCommand extends Command {
             invitationsByDate.set(currDate, { date: currDate, votes: inviteList.length });
         }
 
-        console.log(invitationsByDate)
         Chart.defaults.color = "#FFFFFF";
 
         const config: ChartConfiguration = {
