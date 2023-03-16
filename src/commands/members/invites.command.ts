@@ -75,29 +75,6 @@ export default class InviteCommand extends Command {
                     data: invitationsByDate.map((inv) => inv.votes),
                     pointRadius: 3
                 }]
-            },
-            options: {
-                plugins: {
-                    legend: {
-                        labels: { font: { family: "Arial", size: 12 } }
-                    },
-                    title: {
-                        font: { family: "Arial", size: 18 }
-                    },
-                    tooltip: {
-                        bodyFont: { family: "Arial", size: 12 }
-                    },
-                },
-                scales: {
-                    x: {
-                        ticks: { font: { family: "Arial" } }
-                    },
-                    y: {
-                        ticks: {
-                            font: { family: "Arial" }
-                        }
-                    }
-                },
             }
         };
 
