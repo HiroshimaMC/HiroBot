@@ -50,10 +50,6 @@ export default class InviteCommand extends Command {
         const invitations = invitesRes.data.reverse();
         const invitationsByDate = new Collection<string, number>();
 
-        if (invitationsByDate.size < 10) {
-
-        }
-
         for (const invite of invitations) {
             const currDate = dateFormat(DayJS(invite.createdAt).tz());
             if (invitationsByDate.has(currDate)) continue;
@@ -97,8 +93,7 @@ export default class InviteCommand extends Command {
                     },
                     y: {
                         ticks: {
-                            font: { family: "Arial" },
-                            stepSize: 1
+                            font: { family: "Arial" }
                         }
                     }
                 },

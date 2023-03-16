@@ -14,3 +14,8 @@ export type Invite = {
   userId: string;
   createdAt: string;
 }
+
+export type TopInvite = {
+  inviterId: string;
+  uses: number;
+}

@@ -6,6 +6,8 @@ export default class InviteCreate extends Event {
 
     name = Events.InviteCreate;
 
+    enabledInDev = false;
+
     async execute(invite: Invite) {
         Client.instance.invites.set(invite.code, invite.uses ?? 0);
     }

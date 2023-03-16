@@ -7,6 +7,8 @@ export default class GuildMemberAdd extends Event {
 
     name = Events.GuildMemberAdd;
 
+    enabledInDev = false;
+
     async execute(member: GuildMember) {
         if (member.user.bot) return;
 
