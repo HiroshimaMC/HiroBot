@@ -48,30 +48,31 @@ export default class InviteCommand extends Command {
         if (!(command.channel instanceof TextChannel)) return;
 
         const invitations = invitesRes.data.reverse();
-        const invitationsByDate = new Collection<string, number>();
+        const invitationsByDate = new Collection<string, { date: string, votes: number }>();
 
         for (const invite of invitations) {
             const currDate = dateFormat(DayJS(invite.createdAt).tz());
-            if (invitationsByDate.has(currDate)) continue;
+            if (invitationsByDate.get(currDate)) continue;
 
             const inviteList = invitations.map((i) => dateFormat(DayJS(i.createdAt).tz()) === currDate);
-            invitationsByDate.set(currDate, inviteList.length);
+            invitationsByDate.set(currDate, { date: currDate, votes: inviteList.length });
         }
 
+        console.log(invitationsByDate)
         Chart.defaults.color = "#FFFFFF";
 
         const config: ChartConfiguration = {
             type: "bar",
             data: {
-                labels: invitations.map((inv) => {
-                    return dateFormat(DayJS(inv.createdAt).tz());
+                labels: invitationsByDate.map((inv) => {
+                    return dateFormat(DayJS(inv.date).tz());
                 }),
                 datasets: [{
                     label: "Vos invitations",
                     backgroundColor: "#B21919",
                     borderColor: "#B21919",
                     tension: 1,
-                    data: invitationsByDate.map((inv) => inv),
+                    data: invitationsByDate.map((inv) => inv.votes),
                     pointRadius: 3
                 }]
             },
@@ -107,7 +108,7 @@ export default class InviteCommand extends Command {
         const embed = new EmbedBuilder()
             .setColor("#D82D08")
             .setTitle(`Les invitations de ${member.user.username}`)
-            .setDescription(`✉️ **Invitations** : ${invitationsByDate.size}`)
+            .setDescription(`✉️ **Invitations** : ${invitations.length}`)
             .setImage(`attachment://${member.user.id}-invites-chart.png`);
 
         const file = new AttachmentBuilder(
