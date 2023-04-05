@@ -52,7 +52,7 @@ export default class InteractionCreateEvent extends Event {
                     allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
                 },
                 {
-                    id: config.roles.staff,
+                    id: config.roles.support,
                     allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
                 }
             ]
@@ -223,7 +223,7 @@ export default class InteractionCreateEvent extends Event {
                         allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
                     },
                     {
-                        id: config.roles.staff,
+                        id: config.roles.support,
                         allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
                     }
                 ]);
