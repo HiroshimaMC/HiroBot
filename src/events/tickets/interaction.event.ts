@@ -50,6 +50,10 @@ export default class InteractionCreateEvent extends Event {
                 {
                     id: interaction.user.id,
                     allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
+                },
+                {
+                    id: config.roles.staff,
+                    allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
                 }
             ]
         });
@@ -119,7 +123,9 @@ export default class InteractionCreateEvent extends Event {
         for (const userId of response.data.usersId) {
             const member = await interaction.guild?.members.fetch(userId);
             if (member) {
-                await channel.permissionOverwrites.delete(member.user);
+                try {
+                    await channel.permissionOverwrites.delete(member.user);
+                } catch { }
             }
         }
 
@@ -214,6 +220,10 @@ export default class InteractionCreateEvent extends Event {
                     },
                     {
                         id: member.id,
+                        allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
+                    },
+                    {
+                        id: config.roles.staff,
                         allow: ["ViewChannel", "SendMessages", "AttachFiles", "EmbedLinks"]
                     }
                 ]);
